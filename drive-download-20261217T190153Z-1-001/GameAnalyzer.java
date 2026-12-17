@@ -84,9 +84,23 @@ public class GameAnalyzer {
      * Returns a new, exact-sized Game[] of all games with globalSales >= minSales
      * AND criticScore >= minCriticScore.
      */
+    //@jacob liu
     public Game[] filterBlockbusters(double minSales, double minCriticScore) {
         // TODO: Implement using a two-pass 1D array pattern (count first, then allocate & fill)
-        return new Game[0];
+        int count = 0;
+        for (int i = 0; i < games.length; i++) {
+            if (games[i].getGlobalSales() >= minSales && games[i].getCriticScore() >= minCriticScore) {
+                count++;
+            }
+        }
+        Game[] blockbusters = new Game[count];
+        int index = 0;
+        for (int i = 0; i < games.length; i++) {
+            if (games[i].getGlobalSales() >= minSales && games[i].getCriticScore() >= minCriticScore) {
+                blockbusters[index++] = games[i];
+            }
+        }
+        return blockbusters;
     }
 
     /**
