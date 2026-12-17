@@ -37,7 +37,7 @@ public class GameAnalyzer {
             } else if (games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
                 secondHighest = games[i];
             }
-        }
+        }   
         return secondHighest;
     }
 
@@ -45,10 +45,11 @@ public class GameAnalyzer {
      * Counts how many games contain the given keyword in their genre (case-insensitive).
      * Example: keyword "rpg" should match "RPG" and "Action RPG".
      */
+    //@jacob Liu
     public int countByGenreKeyword(String keyword) {
         int count = 0;
         for (int i = 0; i < games.length; i++) {
-            if (games[i].getGenre().indexOf(keyword) != -1) {
+            if (games[i].getGenre().toLowerCase().indexOf(keyword.toLowerCase()) != -1) {
                 count++;
             }
         }
