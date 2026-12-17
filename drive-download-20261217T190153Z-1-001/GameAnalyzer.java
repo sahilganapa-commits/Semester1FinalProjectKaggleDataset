@@ -14,53 +14,69 @@ public class GameAnalyzer {
      * Returns the Game with the SECOND highest global sales in the dataset.
      */
     public Game getSecondHighestSales() {
-        Game highest = games[0];
-        Game secondHighest = games[0];
+    Game highest = null;
+    Game secondHighest = null;
 
-        for (int i = 1; i < games.length; i++) {
-            if (games[i].getGlobalSales() > highest.getGlobalSales()) {
+    for (int i = 0; i < games.length; i++) {
+        if (games[i] != null) {
+            if (highest == null || games[i].getGlobalSales() > highest.getGlobalSales()) {
                 secondHighest = highest;
                 highest = games[i];
-            } else if (games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
+            } else if (secondHighest == null
+                    || games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
                 secondHighest = games[i];
             }
         }
-        return secondHighest;
     }
+    return secondHighest;
+}
 
     /**
      * Counts how many games contain the given keyword in their genre (case-insensitive).
      * Example: keyword "rpg" should match "RPG" and "Action RPG".
      */
-    public int countByGenreKeyword(String keyword) {
-        int count = 0;
-        for (int i = 0; i < games.length; i++) {
-            if (games[i].getGenre().indexOf(keyword) != -1) {
+  public int countByGenreKeyword(String keyword) {
+    if (keyword == null) {
+        return 0;
+    }
+
+    int count = 0;
+    String lowerKeyword = keyword.toLowerCase();
+
+    for (int i = 0; i < games.length; i++) {
+        if (games[i] != null && games[i].getGenre() != null) {
+            if (games[i].getGenre().toLowerCase().indexOf(lowerKeyword) != -1) {
                 count++;
             }
         }
-        return count;
     }
+    return count;
+}
 
     /**
      * Calculates the average critic score for games released in a given decade
      * (e.g., decade = 2010 covers years 2010 through 2019 inclusive).
      * Returns 0.0 if no games were released in that decade.
      */
-    public double getAverageScoreByDecade(int decadeStart) {
-        int totalScore = 0; 
-	int count = 0;
+ public double getAverageScoreByDecade(int decadeStart) {
+    double totalScore = 0.0;
+    int count = 0;
 
-        for (int i = 0; i < games.length; i++) {
+    for (int i = 0; i < games.length; i++) {
+        if (games[i] != null) {
             int year = games[i].getReleaseYear();
-            if (year >= decadeStart && year <= decadeStart + 10) {
+            if (year >= decadeStart && year < decadeStart + 10) {
                 totalScore += games[i].getCriticScore();
                 count++;
             }
         }
-        
-	return (double) totalScore / count;
     }
+
+    if (count == 0) {
+        return 0.0;
+    }
+    return totalScore / count;
+}
 
     // =========================================================================
     // TODO: STUDENT ANALYTICAL METHODS (Write from scratch below)
