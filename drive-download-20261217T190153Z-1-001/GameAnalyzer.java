@@ -26,6 +26,7 @@ public class GameAnalyzer {
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
      */
+    //@sahil ganapa
     public Game getSecondHighestSales() {
         Game highest = games[0];
         Game secondHighest = games[0];
@@ -34,7 +35,8 @@ public class GameAnalyzer {
             if (games[i].getGlobalSales() > highest.getGlobalSales()) {
                 secondHighest = highest;
                 highest = games[i];
-            } else if (games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
+            } 
+            else if (games[i].getGlobalSales() > secondHighest.getGlobalSales()) {
                 secondHighest = games[i];
             }
         }   
@@ -61,18 +63,20 @@ public class GameAnalyzer {
      * (e.g., decade = 2010 covers years 2010 through 2019 inclusive).
      * Returns 0.0 if no games were released in that decade.
      */
+    //@sahil ganapa
     public double getAverageScoreByDecade(int decadeStart) {
-        int totalScore = 0; 
-	int count = 0;
-
+        double totalScore = 0; 
+	    int count = 0;
         for (int i = 0; i < games.length; i++) {
             int year = games[i].getReleaseYear();
-            if (year >= decadeStart && year <= decadeStart + 10) {
-                totalScore += games[i].getCriticScore();
+            if (year >= decadeStart && year < decadeStart + 10) {
+                totalScore = totalScore + games[i].getCriticScore();
                 count++;
             }
         }
-        
+        if (count == 0) {
+                return 0.0;
+            }
 	return (double) totalScore / count;
     }
 
@@ -105,10 +109,31 @@ public class GameAnalyzer {
 
     /**
      * Returns the publisher name with the highest average critic score across all their games.
-     */
+     */ 
+    //@jacob liu
     public String findMostConsistentPublisher() {
         // TODO: Implement using nested loops over the 1D games array
-        return "";
+        String mostConsistentPublisher = "";
+        double highestAverageScore = 0.0;
+        for (int i = 0; i < games.length; i++) {
+            String publisher = games[i].getPublisher();
+            double totalScore = 0.0;
+            int count = 0;
+            for (int j = 0; j < games.length; j++) {
+                if (games[j].getPublisher().equals(publisher)) {
+                    totalScore += games[j].getCriticScore();
+                    count++;
+                }
+            }
+            if (count > 0) {
+                double averageScore = totalScore / count;
+                if (averageScore > highestAverageScore) {
+                    highestAverageScore = averageScore;
+                    mostConsistentPublisher = publisher;
+                }
+            }
+        }
+        return mostConsistentPublisher;
     }
 
     // TODO: Add your Team Choice analytical method here!

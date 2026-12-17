@@ -38,6 +38,6 @@ public class Game {
         return criticScore;
     }
     public String toString() {
-        return title + " (" + releaseYear + ") | " + publisher + " | " + genre + " | Sales: $" + String.format("%.1f", globalSales) + "M | Score: " + String.format("%.1f", criticScore);
+        return title + " (" + releaseYear + ") | " + publisher + " | " + genre + " | Sales: $" + globalSales + "M | Score: " + String.format("%.1f", criticScore);
     }
 }
