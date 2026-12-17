@@ -5,10 +5,23 @@ public class GameAnalyzer {
      * Constructs a GameAnalyzer by converting the parallel arrays in KaggleGameData
      * into a single 1D array of Game objects.
      */
+    //@ jacob liu
     public GameAnalyzer() {
         // TODO: Instantiate the games array using KaggleGameData.TITLES.length
         // TODO: Loop through the parallel arrays and populate each index with a new Game object
-    }
+        games = new Game[KaggleGameData.TITLES.length];
+        for (int i = 0; i < games.length; i++) {
+            games[i] = new Game
+            (
+                KaggleGameData.TITLES[i],
+                KaggleGameData.PUBLISHERS[i],
+                KaggleGameData.GENRES[i],
+                KaggleGameData.RELEASE_YEARS[i],
+                KaggleGameData.GLOBAL_SALES_MILLIONS[i],
+                KaggleGameData.CRITIC_SCORES[i]
+            );
+        }
+    }   
 
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
