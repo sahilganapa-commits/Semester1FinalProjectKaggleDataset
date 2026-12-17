@@ -5,10 +5,23 @@ public class GameAnalyzer {
      * Constructs a GameAnalyzer by converting the parallel arrays in KaggleGameData
      * into a single 1D array of Game objects.
      */
+    //@ jacob liu
     public GameAnalyzer() {
         // TODO: Instantiate the games array using KaggleGameData.TITLES.length
         // TODO: Loop through the parallel arrays and populate each index with a new Game object
-    }
+        games = new Game[KaggleGameData.TITLES.length];
+        for (int i = 0; i < games.length; i++) {
+            games[i] = new Game
+            (
+                KaggleGameData.TITLES[i],
+                KaggleGameData.PUBLISHERS[i],
+                KaggleGameData.GENRES[i],
+                KaggleGameData.RELEASE_YEARS[i],
+                KaggleGameData.GLOBAL_SALES_MILLIONS[i],
+                KaggleGameData.CRITIC_SCORES[i]
+            );
+        }
+    }   
 
     /**
      * Returns the Game with the SECOND highest global sales in the dataset.
@@ -27,25 +40,17 @@ public class GameAnalyzer {
                 secondHighest = games[i];
             }
         }
+        return secondHighest;
     }
-    return secondHighest;
-}
 
     /**
      * Counts how many games contain the given keyword in their genre (case-insensitive).
      * Example: keyword "rpg" should match "RPG" and "Action RPG".
      */
-  public int countByGenreKeyword(String keyword) {
-    if (keyword == null) {
-        return 0;
-    }
-
-    int count = 0;
-    String lowerKeyword = keyword.toLowerCase();
-
-    for (int i = 0; i < games.length; i++) {
-        if (games[i] != null && games[i].getGenre() != null) {
-            if (games[i].getGenre().toLowerCase().indexOf(lowerKeyword) != -1) {
+    public int countByGenreKeyword(String keyword) {
+        int count = 0;
+        for (int i = 0; i < games.length; i++) {
+            if (games[i].getGenre().indexOf(keyword) != -1) {
                 count++;
             }
         }
